@@ -10,7 +10,7 @@
     },
     "com.unity.burst": {
       "version": "2.0.0",
-      "depth": 2,
+      "depth": 1,
       "source": "builtin",
       "dependencies": {}
     },
@@ -66,7 +66,7 @@
     },
     "com.unity.mathematics": {
       "version": "1.4.0",
-      "depth": 2,
+      "depth": 1,
       "source": "builtin",
       "dependencies": {}
     },
@@ -283,9 +283,9 @@
       }
     },
     "com.unity.transport": {
-      "version": "6.6.0",
-      "depth": 1,
-      "source": "builtin",
+      "version": "file:com.unity.transport",
+      "depth": 0,
+      "source": "embedded",
       "dependencies": {
         "com.unity.collections": "6.5.0",
         "com.unity.burst": "1.8.24",
