@@ -70,6 +70,7 @@ namespace Sinnoh.Editor
             foreach (var kv in CardHoverScreens) OverBoard.Add(kv.Key);   // 결정 206 ① 마우스 오버 카드 · 정비 확대(UiShots.CardHover.cs — 보드 위)
             foreach (var kv in BattleInfoScreens) OverBoard.Add(kv.Key);   // 배틀 정보 기둥 · 엔트리 · 무리(UiShots.BattleInfo206.cs — 결정 206 ②, 배틀 화면)
             foreach (var kv in PartyCardScreens) OverBoard.Add(kv.Key);   // 정비 판 카드 칸(UiShots.PartyCard.cs — 결정 206 ③, 보드 위 판)
+            foreach (var kv in DsaScreens) OverBoard.Add(kv.Key);   // Unity 계정 알림(UiShots.Dsa.cs — 결정 220, 타이틀 · 방 화면 · 보드 위)
         }
 
         /// <summary><see cref="Screens"/> + 이 묶음의 장면(이름으로 찾는 곳은 이 목록을 쓴다).</summary>
@@ -131,6 +132,7 @@ namespace Sinnoh.Editor
                 foreach (var s in CardHoverScreens) yield return s;
                 foreach (var s in BattleInfoScreens) yield return s;
                 foreach (var s in PartyCardScreens) yield return s;
+                foreach (var s in DsaScreens) yield return s;
             }
         }
 

@@ -77,6 +77,11 @@
     "screen.title.notice.more": {"ko": "개인 정보 처리 안내", "en": "Privacy Notice"},
     "screen.title.notice.ok": {"ko": "확인", "en": "OK"},
     "screen.title.notice.settings": {"ko": "설정 열기", "en": "Open Settings"},
+    "screen.dsa.title": {"ko": "Unity 계정 알림", "en": "Unity Account Notice"},
+    "screen.dsa.lead": {"ko": "온라인 기능을 제공하는 Unity가 보낸 알림입니다.", "en": "This notice was sent by Unity, which provides the online features."},
+    "screen.dsa.case": {"ko": "사건 번호: {id}", "en": "Case ID: {id}"},
+    "screen.dsa.player": {"ko": "플레이어 ID: {id}", "en": "Player ID: {id}"},
+    "screen.dsa.ok": {"ko": "확인", "en": "OK"},
     "screen.privacy.tip": {"ko": "판의 명령 기록 · 시드 · 옵션 · 게임 버전을 익명 플레이어 ID로 보냅니다(닉네임 · 재접속 토큰 · 저장 시각은 지웁니다). 보내는 곳은 Unity Gaming Services Cloud Save이고 접속 IP 주소는 Unity가 처리합니다. 갤럭시단 배틀이 있었던 판이 끝나거나 그 판을 떠날 때 보내고, 방 판은 방장 PC만 보냅니다. 설정에서 끄거나 [내 기록 지우기]로 지울 수 있습니다. 자세한 내용은 게임 폴더의 PRIVACY.ko.md에 있습니다.", "en": "The game command log, seed, options and game version are sent with an anonymous player ID (nicknames, rejoin tokens and save times are removed). They are stored in Unity Gaming Services Cloud Save, and Unity processes your IP address. Records are sent when a game with a Team Galactic battle ends or when you leave it; in rooms only the host PC sends them. Turn this off or use Delete My Records in Settings. Details: PRIVACY.md in the game folder."},
 
     "screen.settings.title": {"ko": "설정", "en": "Settings"},

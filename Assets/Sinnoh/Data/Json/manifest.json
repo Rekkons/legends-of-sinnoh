@@ -48,13 +48,13 @@
     },
     "strings.en": {
       "file": "strings.en.json",
-      "rows": 4327,
-      "sha256": "c346f1af7b5aae7a46fe2e374f198771a17a233ba7846097f6fbe53203b2c471"
+      "rows": 4332,
+      "sha256": "27a65340721be5a1958bb88f64c4cc4d181cd4f881578e71c6accaa15585a8d3"
     },
     "strings.ko": {
       "file": "strings.ko.json",
-      "rows": 4327,
-      "sha256": "28d6e58c1782b6034402a72a7e66a46a7894895cce79daacbae1138ea893bc0a"
+      "rows": 4332,
+      "sha256": "4bf29dc6935e11305adadfd3a5fe94bc73d9b75d1e0789c48ad5247606bb50d5"
     },
     "tutorial.e01": {
       "file": "tutorial/e01.json",

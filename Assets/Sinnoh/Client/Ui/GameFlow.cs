@@ -384,6 +384,7 @@ namespace Sinnoh.Client
             this.window = window ?? new WindowControl();
             Tutorial = new TutorialMenu(this);
             Room = new RoomFlow(this);
+            Dsa = new DsaInbox(() => SoundPrefs.DsaRead, v => SoundPrefs.DsaRead = v);
             if (SoundPrefs.Lang != null) Stage.UseLang(SoundPrefs.Lang);   // 저장된 언어(S02 「언어」 — 다음 실행에도 남는다)
         }
 
@@ -4558,6 +4559,7 @@ namespace Sinnoh.Client
             Tutorial.Tick();   // 튜토리얼: 떠난 판 놓기 · 장 경계(기록) · 각본 끝 → 끝 창(M6.5)
             Room.Tick();       // 방(M7 화면 ①): 접속 · 로비 · 게임 시작 · 실패를 화면에
             if (Room.InGame || roomLayer != null) (roomLayer ??= new RoomLayer(this)).Tick();   // 방 판(화면 ②): 응답 시계 · 일시정지 · 투표 · 알림 · 재접속 덮개
+            ShowDsa();         // Unity 계정 알림(결정 220 — GameFlow.Dsa.cs): 어느 화면 위에서든 맨 위
             if (Session == null && roomLink == null) return;
             NowMs += Math.Max(0, dtMs);
             if (Session != null)
@@ -4776,6 +4778,7 @@ namespace Sinnoh.Client
         /// </summary>
         public bool Escape()
         {
+            if (DsaUp) return true;   // Unity 계정 알림 창(결정 220)은 [확인]으로만 닫는다 — 아래 창도 닫지 않는다
             if (roomLayer != null && roomLayer.ChatEscape()) return true;   // 방 채팅 글 칸(결정 140 ②) = 포커스를 놓고 접기 — 아래 창은 그대로
             if (Stage.Current is LobbyScreen lobby && lobby.Chat != null && lobby.Chat.Escape()) return true;
             if (Tutorial.DialogUp || Tutorial.BookUp) return Tutorial.Escape();   // 튜토리얼 끝내기 창 = [계속하기](끝 창은 받지 않는다) · 끝 창 · 목차 위에 덮은 룰 설명서 = 닫기

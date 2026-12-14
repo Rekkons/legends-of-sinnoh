@@ -161,6 +161,12 @@
 .kit-root .sn-notice-line {
     margin-bottom: 2px;
 }
+.sn-dsa-panel {
+    width: 480px;
+}
+.sn-dsa-scroll {
+    max-height: 200px;
+}
 .sn-title-foot {
     position: absolute;
     left: 0;

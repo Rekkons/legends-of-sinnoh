@@ -20,6 +20,11 @@ This game collects **play records** anonymously to improve the AI. It tells you 
 
 - Chat (only when the host turns it on in room settings) travels only between the players in that room (internet rooms pass it through Unity Relay like the rest of the game). It is not saved or sent anywhere else, and is never included in saves, play records, bug reports or logs.
 
+## Notices from Unity
+
+- Online features (rooms, play records, bug reports) sign in to Unity Authentication. If Unity takes an action affecting you under the EU Digital Services Act, it may send you a notice. The game shows it in a window as Unity sent it, with the case ID and player ID to use if you contact Unity.
+- To avoid showing the same notice again, the game keeps only the time of the last notice you read, on your PC (with your other settings). It is not sent anywhere.
+
 ## Where and how long
 
 - Storage: Unity Gaming Services **Cloud Save** (Player Files). See Unity's policy at https://unity.com/legal/privacy-policy.

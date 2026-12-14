@@ -275,7 +275,7 @@ namespace Sinnoh.Client
 
         bool Decide(Vector2 point, VisualElement target, int kind)
         {
-            if (stopped || ended || !Shown || flow.MenuUp) return true;
+            if (stopped || ended || !Shown || flow.MenuUp || flow.DsaUp) return true;   // Unity 계정 알림 창(결정 220)은 층 위 — 그 [확인]을 거르지 않는다
             if (target != null && (target == bubble || bubble.Contains(target))) return true;
             for (var e = target; e != null; e = e.parent)
                 if (e.name == ResultOk || e.name == BoardHud.Rotate) return true;   // 보드 돌리기 단추(결정 164)는 Q · E처럼 늘 — 카메라만 바꾼다

@@ -195,6 +195,9 @@
 .sn-notice-panel { width: 400px; }
 .kit-root .sn-notice-panel > * { margin-bottom: 8px; }
 .kit-root .sn-notice-line { margin-bottom: 2px; }
+/* Unity 계정 알림(DSA — 결정 220, GameFlow.Dsa.cs): 첫 실행 알림 창 꼴 · 조금 넓게, Unity가 보낸 글은 높이를 넘으면 굴린다 [가정 plan §5 #826] */
+.sn-dsa-panel { width: 480px; }
+.sn-dsa-scroll { max-height: 200px; }
 
 .sn-title-foot {
   position: absolute; left: 0; right: 0; bottom: 0; height: 24px;

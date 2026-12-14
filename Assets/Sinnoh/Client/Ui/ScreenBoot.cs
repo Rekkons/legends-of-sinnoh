@@ -160,6 +160,7 @@ namespace Sinnoh.Client
                     flow.Uploads = new PlayUploads(new Sinnoh.Net.UgsPlayUploader(), Application.version, () => forced || PlayUploads.Allowed(prefs));
                 }
             }
+            Sinnoh.Net.UgsBoot.Dsa = flow.Dsa;   // Unity 계정 알림(결정 220): 로그인 길이 받은 알림을 이 흐름의 창으로
             if (tutorialChapters != null) flow.Tutorial.ReadJson = TutorialJson;
             if (bookJson != null && bookJson.Length > 0) flow.ReadBook = file => Array.Find(bookJson, t => t != null && t.name + ".json" == file)?.text;
             flow.Tutorial.Record = Sinnoh.Data.TutorialRecord.Open(DefaultTutorialFolder());

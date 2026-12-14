@@ -46,6 +46,9 @@ namespace Sinnoh.Client
         /// <summary>첫 실행의 플레이 기록 알림(타이틀 위 창 — <see cref="GameFlow.PlayNoticeDue"/>)을 봤나. 기본 = 아직(한 번 [확인] · [설정 열기]를 누르면 켜진다).</summary>
         public virtual bool PlayNotice { get; set; }
 
+        /// <summary>마지막으로 읽은 DSA 알림의 만든 시각(유닉스 ms 글 — 결정 220, <see cref="Sinnoh.Data.DsaInbox"/>). null = 아직 없다.</summary>
+        public virtual string DsaRead { get; set; }
+
         /// <summary>말 그림의 양식(기본 주인공 도트).</summary>
         public virtual PieceStyle Piece
         {
@@ -83,7 +86,7 @@ namespace Sinnoh.Client
     public sealed class StoredSoundPrefs : SoundPrefs
     {
         /// <summary>음량 키(0~10 — 결정 70 ⑭). 옛 키(<see cref="OldBgmKey"/>·<see cref="OldSeKey"/> — 끔·1~5)만 있으면 그 값의 두 배로 읽는다(같은 세기).</summary>
-        public const string BgmKey = "sinnoh.sound.bgm10", SeKey = "sinnoh.sound.se10", OldBgmKey = "sinnoh.sound.bgm", OldSeKey = "sinnoh.sound.se", FxKey = "sinnoh.fx.speed", PieceKey = "sinnoh.piece.style", AlertKey = "sinnoh.alert.turn", LangKey = "sinnoh.ui.lang", PlayUploadKey = "sinnoh.play.upload", PlayNoticeKey = "sinnoh.play.notice";
+        public const string BgmKey = "sinnoh.sound.bgm10", SeKey = "sinnoh.sound.se10", OldBgmKey = "sinnoh.sound.bgm", OldSeKey = "sinnoh.sound.se", FxKey = "sinnoh.fx.speed", PieceKey = "sinnoh.piece.style", AlertKey = "sinnoh.alert.turn", LangKey = "sinnoh.ui.lang", PlayUploadKey = "sinnoh.play.upload", PlayNoticeKey = "sinnoh.play.notice", DsaReadKey = "sinnoh.dsa.read";
 
         public override bool PlayUpload
         {
@@ -95,6 +98,17 @@ namespace Sinnoh.Client
         {
             get => PlayerPrefs.GetInt(PlayNoticeKey, 0) != 0;
             set { PlayerPrefs.SetInt(PlayNoticeKey, value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+
+        public override string DsaRead
+        {
+            get => PlayerPrefs.HasKey(DsaReadKey) ? PlayerPrefs.GetString(DsaReadKey) : null;
+            set
+            {
+                if (value == null) PlayerPrefs.DeleteKey(DsaReadKey);
+                else PlayerPrefs.SetString(DsaReadKey, value);
+                PlayerPrefs.Save();
+            }
         }
 
         public override string Lang
